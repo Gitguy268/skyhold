@@ -19,9 +19,7 @@ Skyhold is for files you want off your computer but not lost: old tax returns, f
 
 It is one Go binary with three faces: plain CLI commands, a terminal UI (run `skyhold` with no command), and a web UI on localhost (`skyhold serve`). Clouds come from [rclone](https://rclone.org), so S3, Backblaze B2, Google Drive, OneDrive, Dropbox, WebDAV, SFTP and about 60 more all work.
 
-<!-- live-links -->
 **Project page:** [gitguy268.github.io/skyhold](https://gitguy268.github.io/skyhold/) · [skyhold-nine.vercel.app](https://skyhold-nine.vercel.app)
-<!-- /live-links -->
 
 ## Install with Homebrew
 
@@ -32,7 +30,6 @@ brew install gitguy268/tap/skyhold
 
 Installs rclone too.
 
-<!-- run-steps:start -->
 ## Run it locally, step by step
 
 1. **Install [Go](https://go.dev/dl/) 1.27** or newer.
@@ -57,7 +54,6 @@ Installs rclone too.
    ```
 
    The [Quick start](#quick-start) section below walks through your first backup.
-<!-- run-steps:end -->
 
 ## How it works
 
