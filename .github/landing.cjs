@@ -10,9 +10,19 @@ const raw = `https://raw.githubusercontent.com/${slugRepo}/${branch}/`;
 const blob = `https://github.com/${slugRepo}/blob/${branch}/`;
 const md = fs.readFileSync('README.md', 'utf8');
 
+// Repeats until nothing changes, so removing one tag cannot leave another behind.
+const strip = (s) => {
+  let before;
+  do {
+    before = s;
+    s = s.replace(/<[^>]+>/g, '');
+  } while (s !== before);
+  return s;
+};
+
 const seen = new Map();
 const slug = (s) => {
-  const base = s.replace(/<[^>]+>/g, '').toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-');
+  const base = strip(s).toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-');
   const n = seen.get(base) || 0;
   seen.set(base, n + 1);
   return n ? `${base}-${n}` : base;
@@ -34,9 +44,9 @@ const absolutize = (html) =>
 const body = absolutize(marked.parse(md));
 const h1 = marked.lexer(md).find((t) => t.type === 'heading' && t.depth === 1);
 const htmlHeading = md.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-const clean = (s) => s.replace(/<[^>]+>/g, '').replace(/[*_`]/g, '').trim();
+const clean = (s) => strip(s).replace(/[*_`]/g, '').trim();
 const title = clean(h1 ? h1.text : htmlHeading ? htmlHeading[1] : '') || path.basename(slugRepo);
-const firstPara = (body.match(/<p>([\s\S]*?)<\/p>/) || [, ''])[1].replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').slice(0, 160);
+const firstPara = strip((body.match(/<p>([\s\S]*?)<\/p>/) || [, ''])[1]).replace(/"/g, '&quot;').slice(0, 160);
 
 const page = `<!doctype html>
 <html lang="en">
